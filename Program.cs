@@ -94,10 +94,12 @@ const double maxFile = 20 * 8 * 1024 * maxFileMargin;
 // reserve 2% of file size for audio
 const double reservedAudioSize = maxFile * .02;
 const double reservedVideoSize = maxFile - reservedAudioSize;
+// libopus rejects more than 256 kbit/s per channel
+const double maxAudioKbit = 128;
 
 TimeSpan outputDuration = (end ?? duration) - (start ?? TimeSpan.Zero);
 double kbit = reservedVideoSize / outputDuration.TotalSeconds;
-double audiokbit = reservedAudioSize / outputDuration.TotalSeconds;
+double audiokbit = Math.Min(reservedAudioSize / outputDuration.TotalSeconds, maxAudioKbit);
 
 Process ffmpegProcess;
 using Stream stdout = Console.OpenStandardOutput();
