@@ -58,7 +58,7 @@ static TimeSpan? ReadTimestamp(string message)
     }
 }
 
-static string FormatTimestamp(TimeSpan time) => time.ToString("hh\\:mm\\:ss");
+static string FormatTimestamp(TimeSpan time) => time.ToString("hh\\:mm\\:ss\\.fff");
 
 if (args.Length < 1)
 {
