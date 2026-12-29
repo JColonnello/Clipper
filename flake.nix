@@ -29,6 +29,7 @@
               pname = "Clipper";
               version = "1.2";
               selfContainedBuild = true;
+              dotnet-sdk = pkgs.dotnetCorePackages.sdk_10_0;
 
               src = ./.;
 
